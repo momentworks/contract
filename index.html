@@ -386,6 +386,31 @@
         <input type="text" id="f-balance" placeholder="원" readonly>
       </div>
 
+      <p style="font-size:13px;font-weight:700;color:var(--wine);margin:18px 0 8px;">추가금 설정</p>
+      <div class="agree" style="margin-top:0;margin-bottom:10px;">
+        <input type="checkbox" id="f-extra-enabled" checked onchange="momentWorksUpdateExtraFees()">
+        <label for="f-extra-enabled"><strong>추가금 적용</strong> (체크 해제 시 추가금 없음)</label>
+      </div>
+      <div class="field">
+        <label for="f-extra-person-fee">인원 추가금 (기준인원 초과 1인당, 원)</label>
+        <input type="number" id="f-extra-person-fee" value="100000" min="0" oninput="momentWorksUpdateExtraFees()">
+        <p class="hint">금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-extra-time-unit">시간 추가금 단위</label>
+          <select id="f-extra-time-unit" onchange="momentWorksUpdateExtraFees()">
+            <option value="30">30분당</option>
+            <option value="60" selected>1시간당</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-extra-time-fee">시간 추가금 (원)</label>
+          <input type="number" id="f-extra-time-fee" value="30000" min="0" oninput="momentWorksUpdateExtraFees()">
+        </div>
+      </div>
+      <p class="hint" style="margin:-6px 0 4px;">※ 시간 추가금은 계약 시 정해진 서비스 시간을 초과할 경우 적용되며, 0원 입력 시 부과하지 않습니다.</p>
+
       <div class="pay-box">
         계약금 납부 계좌: <strong>카카오뱅크 3333-37-9293260</strong><br>
         예금주: <strong>김현관(모먼트웍스)</strong>
@@ -401,8 +426,10 @@
         <p><span class="num-mark">①</span>본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.</p>
         <p><span class="num-mark">②</span>위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.</p>
         <p><span class="num-mark">③</span>축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.</p>
-        <p><span class="num-mark">④</span>계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.</p>
+        <p><span class="num-mark">④</span><span id="clause-extra-person"></span></p>
         <p><span class="num-mark">⑤</span>하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.</p>
+        <p id="clause-extra-time-wrap"><span class="num-mark">⑥</span><span id="clause-extra-time"></span></p>
+        <p id="clause-extra-settle-wrap"><span class="num-mark">⑦</span>인원 추가금 및 시간 추가금은 본식 종료 후 잔금 정산 시 함께 정산한다.</p>
       </div>
     </div>
 
@@ -446,6 +473,21 @@
       <div class="sec-title"><span class="sec-num">8</span>개인정보</div>
       <div class="legal">
         <p><span class="num-mark">①</span>수탁자는 서비스 제공 목적 외에는 개인정보를 사용하지 않으며 관련 법령에 따라 관리한다.</p>
+        <p><span class="num-mark">②</span>수탁자는 계약 체결 및 서비스 제공을 위하여 다음과 같이 개인정보를 수집·이용한다.<br>
+          · 수집 항목: 계약자·신랑·신부의 성함, 연락처, 예식 일시 및 장소, 계약금 입금 정보<br>
+          · 이용 목적: 계약 체결 및 이행, 서비스 제공, 대금 정산, 본식 관련 연락 및 안내<br>
+          · 보유 및 이용 기간: 서비스 종료 후 관련 법령에서 정한 기간(계약 및 대금결제 기록 5년) 동안 보관한 후 지체 없이 파기한다.</p>
+        <p><span class="num-mark">③</span>수탁자는 위탁자의 동의 없이 개인정보를 제3자에게 제공하지 않는다. 다만 관련 법령에 따라 제공이 요구되는 경우에는 예외로 한다.</p>
+        <p><span class="num-mark">④</span>위탁자는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 필수 항목에 동의하지 않는 경우 계약 체결 및 서비스 제공이 제한될 수 있다.</p>
+        <p><span class="num-mark">⑤</span>위탁자가 작성한 계약·본식 후기 및 후기 이벤트 참여 내용은 수탁자의 홍보 목적(SNS, 홈페이지 등)으로 활용될 수 있으며, 이 경우 예식일 등 개인을 특정할 수 있는 정보는 노출하지 않는다. 해당 활용에 동의하지 않더라도 서비스 이용에는 불이익이 없다.</p>
+      </div>
+      <div class="agree" style="margin-top:14px;">
+        <input type="checkbox" id="f-privacy-agree">
+        <label for="f-privacy-agree"><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다. (제8조 ②항)</label>
+      </div>
+      <div class="agree" style="margin-top:8px;">
+        <input type="checkbox" id="f-marketing-agree">
+        <label for="f-marketing-agree"><strong>[선택]</strong> 후기 등 홍보 활용에 동의합니다. (제8조 ⑤항)</label>
       </div>
     </div>
 
@@ -786,6 +828,41 @@
       }
     }
 
+    // 추가금(인원/시간) 설정값 → 계약서 조항 문구 (화면 + PDF 공용)
+    function getExtraFeeInfo(){
+      var enabled = document.getElementById('f-extra-enabled').checked;
+      var personFee = enabled ? (parseInt(document.getElementById('f-extra-person-fee').value) || 0) : 0;
+      var timeUnit = parseInt(document.getElementById('f-extra-time-unit').value) || 60;
+      var timeFee = enabled ? (parseInt(document.getElementById('f-extra-time-fee').value) || 0) : 0;
+      var unitLabel = (timeUnit === 60) ? '1시간' : (timeUnit + '분');
+      return {
+        enabled: enabled,
+        personFee: personFee, timeFee: timeFee, timeUnit: timeUnit, unitLabel: unitLabel,
+        personClause: !enabled
+          ? '인원 추가금 및 시간 추가금은 별도로 부과하지 않는다.'
+          : personFee > 0
+          ? ('계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 ' + personFee.toLocaleString('ko-KR') + '원씩 추가 과금된다.')
+          : '계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 별도의 추가금을 부과하지 않는다.',
+        timeClause: timeFee > 0
+          ? ('서비스 제공 시간이 계약 시 정해진 서비스 시간을 초과하는 경우 ' + unitLabel + '당 ' + timeFee.toLocaleString('ko-KR') + '원의 시간 추가금이 부과된다.')
+          : '서비스 제공 시간이 계약 시 정해진 서비스 시간을 초과하는 경우에도 별도의 시간 추가금은 부과하지 않는다.',
+        personRow: personFee > 0 ? ('기준인원 초과 1인당 ' + personFee.toLocaleString('ko-KR') + '원') : '해당 없음',
+        timeRow: timeFee > 0 ? (unitLabel + '당 ' + timeFee.toLocaleString('ko-KR') + '원') : '해당 없음'
+      };
+    }
+    function momentWorksUpdateExtraFees(){
+      var info = getExtraFeeInfo();
+      ['f-extra-person-fee', 'f-extra-time-unit', 'f-extra-time-fee'].forEach(function(id){
+        document.getElementById(id).disabled = !info.enabled;
+      });
+      // 추가금 "없음"이면 시간 추가금/정산 조항은 숨김
+      document.getElementById('clause-extra-time-wrap').style.display = info.enabled ? '' : 'none';
+      document.getElementById('clause-extra-settle-wrap').style.display = info.enabled ? '' : 'none';
+      document.getElementById('clause-extra-person').textContent = info.personClause;
+      document.getElementById('clause-extra-time').textContent = info.timeClause;
+    }
+    momentWorksUpdateExtraFees();
+
     function momentWorksCalcBalance(){
       var total = parseInt(document.getElementById('f-total').value) || 0;
       var deposit = parseInt(document.getElementById('f-deposit').value) || 0;
@@ -1124,7 +1201,13 @@
         balance: v('f-balance'),
         contractDate: v('f-contract-date'),
         signerName: v('f-signer-name'),
-        signerPhone: v('f-signer-phone')
+        signerPhone: v('f-signer-phone'),
+        extraEnabled: c('f-extra-enabled') ? '있음' : '없음',
+        extraPersonFee: v('f-extra-person-fee'),
+        extraTimeUnit: v('f-extra-time-unit'),
+        extraTimeFee: v('f-extra-time-fee'),
+        privacyAgree: c('f-privacy-agree'),
+        marketingAgree: c('f-marketing-agree')
       };
     }
 
@@ -1201,6 +1284,10 @@
       pdfRowFull(ctx, '계약금액', fmtMoney(v('f-total')) + '원');
       pdfRowFull(ctx, '계약금 / 입금일', fmtMoney(v('f-deposit')) + '원 / ' + v('f-deposit-date'));
       pdfRowFull(ctx, '잔금 (예식일 포함 2일 이내 정산)', fmtMoney(v('f-balance')) + '원');
+      var extraInfo = getExtraFeeInfo();
+      pdfRowFull(ctx, '추가금 적용', extraInfo.enabled ? '있음' : '없음');
+      pdfRowFull(ctx, '인원 추가금', extraInfo.personRow);
+      pdfRowFull(ctx, '시간 추가금', extraInfo.timeRow);
       ctx.y -= 4;
       pdfDrawParagraph(ctx, '계약금 납부 계좌: 카카오뱅크 3333-37-9293260 / 예금주: 김현관(모먼트웍스)', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
       pdfDrawParagraph(ctx, '잔금은 할인 혜택 적용에 따라 변동(차감)될 수 있습니다.', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
@@ -1213,9 +1300,12 @@
         '(1) 본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.',
         '(2) 위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.',
         '(3) 축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.',
-        '(4) 계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.',
+        '(4) ' + extraInfo.personClause,
         '(5) 하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.'
-      ]);
+      ].concat(extraInfo.enabled ? [
+        '(6) ' + extraInfo.timeClause,
+        '(7) 인원 추가금 및 시간 추가금은 본식 종료 후 잔금 정산 시 함께 정산한다.'
+      ] : []));
 
       // ===== 5. 취소 및 환불 규정 =====
       pdfDrawSectionTitle(ctx, '5. 취소 및 환불 규정');
@@ -1252,7 +1342,18 @@
 
       // ===== 8. 개인정보 =====
       pdfDrawSectionTitle(ctx, '8. 개인정보');
-      pdfDrawParaList(ctx, ['(1) 수탁자는 서비스 제공 목적 외에는 개인정보를 사용하지 않으며 관련 법령에 따라 관리한다.']);
+      pdfDrawParaList(ctx, [
+        '(1) 수탁자는 서비스 제공 목적 외에는 개인정보를 사용하지 않으며 관련 법령에 따라 관리한다.',
+        '(2) 수탁자는 계약 체결 및 서비스 제공을 위하여 다음과 같이 개인정보를 수집·이용한다.',
+        '· 수집 항목: 계약자·신랑·신부의 성함, 연락처, 예식 일시 및 장소, 계약금 입금 정보',
+        '· 이용 목적: 계약 체결 및 이행, 서비스 제공, 대금 정산, 본식 관련 연락 및 안내',
+        '· 보유 및 이용 기간: 서비스 종료 후 관련 법령에서 정한 기간(계약 및 대금결제 기록 5년) 동안 보관한 후 지체 없이 파기한다.',
+        '(3) 수탁자는 위탁자의 동의 없이 개인정보를 제3자에게 제공하지 않는다. 다만 관련 법령에 따라 제공이 요구되는 경우에는 예외로 한다.',
+        '(4) 위탁자는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 필수 항목에 동의하지 않는 경우 계약 체결 및 서비스 제공이 제한될 수 있다.',
+        '(5) 위탁자가 작성한 계약·본식 후기 및 후기 이벤트 참여 내용은 수탁자의 홍보 목적(SNS, 홈페이지 등)으로 활용될 수 있으며, 이 경우 예식일 등 개인을 특정할 수 있는 정보는 노출하지 않는다. 해당 활용에 동의하지 않더라도 서비스 이용에는 불이익이 없다.'
+      ]);
+      pdfRowFull(ctx, '개인정보 수집·이용 동의 (필수)', document.getElementById('f-privacy-agree').checked ? '동의함' : '미동의');
+      pdfRowFull(ctx, '후기 등 홍보 활용 동의 (선택)', document.getElementById('f-marketing-agree').checked ? '동의함' : '동의하지 않음');
 
       // ===== 9. 기타사항 =====
       pdfDrawSectionTitle(ctx, '9. 기타사항');
@@ -1320,6 +1421,10 @@
       }
       if(!name || !phone){
         alert('계약자 성함과 연락처는 필수 입력 항목입니다.');
+        return;
+      }
+      if(!document.getElementById('f-privacy-agree').checked){
+        alert('개인정보 수집·이용 동의(필수)에 체크해 주세요.');
         return;
       }
       if(!agree){
