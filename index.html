@@ -391,25 +391,31 @@
         <input type="checkbox" id="f-extra-enabled" checked onchange="momentWorksUpdateExtraFees()">
         <label for="f-extra-enabled"><strong>추가금 적용</strong> (체크 해제 시 추가금 없음)</label>
       </div>
-      <div class="field">
-        <label for="f-extra-person-fee">인원 추가금 (기준인원 초과 1인당, 원)</label>
-        <input type="number" id="f-extra-person-fee" value="100000" min="0" oninput="momentWorksUpdateExtraFees()">
-        <p class="hint">금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-extra-person-count">추가 배치 인원 (명)</label>
+          <input type="number" id="f-extra-person-count" value="0" min="0" oninput="momentWorksUpdateExtraFees()">
+        </div>
+        <div class="field">
+          <label for="f-extra-person-fee">1인당 인원 추가금 (원)</label>
+          <input type="number" id="f-extra-person-fee" value="100000" min="0" oninput="momentWorksUpdateExtraFees()">
+        </div>
       </div>
       <div class="field-row">
         <div class="field">
-          <label for="f-extra-time-unit">시간 추가금 단위</label>
-          <select id="f-extra-time-unit" onchange="momentWorksUpdateExtraFees()">
-            <option value="30">30분당</option>
-            <option value="60" selected>1시간당</option>
-          </select>
+          <label for="f-extra-hours">예상 추가 업무시간 (시간)</label>
+          <input type="number" id="f-extra-hours" value="0" min="0" step="0.5" oninput="momentWorksUpdateExtraFees()">
         </div>
         <div class="field">
-          <label for="f-extra-time-fee">시간 추가금 (원)</label>
-          <input type="number" id="f-extra-time-fee" value="30000" min="0" oninput="momentWorksUpdateExtraFees()">
+          <label for="f-extra-time-fee">1시간당 시간 추가금 (원)</label>
+          <input type="number" id="f-extra-time-fee" value="50000" min="0" oninput="momentWorksUpdateExtraFees()">
         </div>
       </div>
-      <p class="hint" style="margin:-6px 0 4px;">※ 시간 추가금은 계약 시 정해진 서비스 시간을 초과할 경우 적용되며, 0원 입력 시 부과하지 않습니다.</p>
+      <p class="hint" style="margin:-6px 0 10px;">※ 기준 업무시간은 3시간이며, 이를 초과한 시간에 대해 시간 추가금이 적용됩니다. 금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
+      <div class="field">
+        <label for="f-extra-total">예상 추가금 합계 (원) <span style="color:var(--muted);font-weight:400;">※ 실제 금액은 본식 종료 후 정산 시 확정</span></label>
+        <input type="text" id="f-extra-total" readonly placeholder="0">
+      </div>
 
       <div class="pay-box">
         계약금 납부 계좌: <strong>카카오뱅크 3333-37-9293260</strong><br>
@@ -426,10 +432,11 @@
         <p><span class="num-mark">①</span>본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.</p>
         <p><span class="num-mark">②</span>위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.</p>
         <p><span class="num-mark">③</span>축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.</p>
-        <p><span class="num-mark">④</span><span id="clause-extra-person"></span></p>
+        <p><span class="num-mark">④</span>계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.</p>
         <p><span class="num-mark">⑤</span>하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.</p>
-        <p id="clause-extra-time-wrap"><span class="num-mark">⑥</span><span id="clause-extra-time"></span></p>
-        <p id="clause-extra-settle-wrap"><span class="num-mark">⑦</span>인원 추가금 및 시간 추가금은 본식 종료 후 잔금 정산 시 함께 정산한다.</p>
+        <p><span class="num-mark">⑥</span><span id="clause-extra-person"></span></p>
+        <p id="clause-extra-time-wrap"><span class="num-mark">⑦</span><span id="clause-extra-time"></span></p>
+        <p id="clause-extra-settle-wrap"><span class="num-mark">⑧</span><span id="clause-extra-settle"></span></p>
       </div>
     </div>
 
@@ -447,6 +454,11 @@
         </tbody>
       </table>
       <p class="hint">※ 예식일을 입력하시면 정확한 기준일이 자동으로 표시됩니다.</p>
+      <div class="legal" style="margin-top:12px;">
+        <p><span class="num-mark">①</span>위 환불 비율은 위탁자가 실제 납부한 금액(계약금 및 기납부 잔금)을 기준으로 적용하며, 위탁자가 납부한 금액을 초과하여 환불하지 않는다.</p>
+        <p><span class="num-mark">②</span>취소는 위탁자가 수탁자에게 카카오톡·이메일 등으로 취소 의사를 통지한 날을 기준으로 하며, 환불금은 취소가 확정된 날로부터 3영업일 이내에 위탁자가 지정한 계좌로 지급한다.</p>
+        <p><span class="num-mark">③</span>위탁자는 계약서를 교부받은 날부터 7일 이내에 청약을 철회할 수 있으며, 이 경우 위 환불 규정에도 불구하고 수탁자는 기납부된 금액을 전액 환급한다. 다만 수탁자의 서비스 제공이 이미 개시된 경우 등 「전자상거래 등에서의 소비자보호에 관한 법률」에서 청약철회를 제한하는 경우에는 그러하지 아니하다.</p>
+      </div>
     </div>
 
     <!-- 6. 수탁자의 귀책사유에 따른 계약 해지 및 손해배상 -->
@@ -465,6 +477,8 @@
         <p><span class="num-mark">①</span>수탁자는 계약된 범위 내에서 선량한 관리자의 주의의무를 다하여 서비스를 제공한다.</p>
         <p><span class="num-mark">②</span>축의금은 기록 후 대리인(사전협의)에게 인계하며, 인계확인서 서명 완료 시 관리 책임은 위탁자에게 이전된다.</p>
         <p><span class="num-mark">③</span>천재지변 등 불가항력 사유는 상호 협의한다.</p>
+        <p><span class="num-mark">④</span>수탁자의 책임은 위탁자에게 현실적으로 발생한 통상의 손해에 한하며, 수탁자의 고의 또는 중대한 과실이 없는 한 간접손해, 특별손해 및 예식과 관련하여 위탁자가 별도로 부담한 비용에 대해서는 책임을 지지 않는다.</p>
+        <p><span class="num-mark">⑤</span>천재지변 등 불가항력 또는 예식장의 출입·촬영 제한 등 수탁자가 통제할 수 없는 사유로 서비스 제공이 제한되는 경우 수탁자는 책임을 지지 않으며, 양 당사자는 협의하여 제공 가능한 범위에서 서비스를 진행하거나 계약을 조정한다.</p>
       </div>
     </div>
 
@@ -473,21 +487,8 @@
       <div class="sec-title"><span class="sec-num">8</span>개인정보</div>
       <div class="legal">
         <p><span class="num-mark">①</span>수탁자는 서비스 제공 목적 외에는 개인정보를 사용하지 않으며 관련 법령에 따라 관리한다.</p>
-        <p><span class="num-mark">②</span>수탁자는 계약 체결 및 서비스 제공을 위하여 다음과 같이 개인정보를 수집·이용한다.<br>
-          · 수집 항목: 계약자·신랑·신부의 성함, 연락처, 예식 일시 및 장소, 계약금 입금 정보<br>
-          · 이용 목적: 계약 체결 및 이행, 서비스 제공, 대금 정산, 본식 관련 연락 및 안내<br>
-          · 보유 및 이용 기간: 서비스 종료 후 관련 법령에서 정한 기간(계약 및 대금결제 기록 5년) 동안 보관한 후 지체 없이 파기한다.</p>
-        <p><span class="num-mark">③</span>수탁자는 위탁자의 동의 없이 개인정보를 제3자에게 제공하지 않는다. 다만 관련 법령에 따라 제공이 요구되는 경우에는 예외로 한다.</p>
-        <p><span class="num-mark">④</span>위탁자는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 필수 항목에 동의하지 않는 경우 계약 체결 및 서비스 제공이 제한될 수 있다.</p>
-        <p><span class="num-mark">⑤</span>위탁자가 작성한 계약·본식 후기 및 후기 이벤트 참여 내용은 수탁자의 홍보 목적(SNS, 홈페이지 등)으로 활용될 수 있으며, 이 경우 예식일 등 개인을 특정할 수 있는 정보는 노출하지 않는다. 해당 활용에 동의하지 않더라도 서비스 이용에는 불이익이 없다.</p>
-      </div>
-      <div class="agree" style="margin-top:14px;">
-        <input type="checkbox" id="f-privacy-agree">
-        <label for="f-privacy-agree"><strong>[필수]</strong> 개인정보 수집·이용에 동의합니다. (제8조 ②항)</label>
-      </div>
-      <div class="agree" style="margin-top:8px;">
-        <input type="checkbox" id="f-marketing-agree">
-        <label for="f-marketing-agree"><strong>[선택]</strong> 후기 등 홍보 활용에 동의합니다. (제8조 ⑤항)</label>
+        <p><span class="num-mark">②</span>개인정보의 수집·이용 및 활용에 관한 동의는 위탁자가 제출하는 「Moment Works 축의대 대행 운영 설정서」 작성 시 별도로 받으며, 위탁자는 운영 설정서 작성 시 해당 사항을 확인하고 동의 여부를 표시하여야 한다.</p>
+        <p><span class="num-mark">③</span>위탁자는 신랑·신부 등 제3자의 개인정보를 수탁자에게 제공하는 경우, 해당 정보주체에게 제공 사실과 이용 목적을 안내하고 필요한 동의를 받았음을 확인한다.</p>
       </div>
     </div>
 
@@ -499,6 +500,63 @@
         <p><span class="num-mark">②</span>운영 설정서에 기재된 내용은 본 계약의 일부로 간주하며, 양 당사자는 해당 내용에 따라 서비스를 진행한다.</p>
         <p><span class="num-mark">③</span>계약 리뷰 이벤트는 계약일로부터 3개월 이내 작성하여야 하며, 본식 진행 리뷰 이벤트는 예식일로부터 2개월 이내 작성하여야 한다. 해당 기간이 경과한 경우에는 리뷰 이벤트 참여 및 혜택 제공이 제한될 수 있다.</p>
         <p><span class="num-mark">④</span>계약자 할인 짝꿍코드는 계약 체결 시 계약서에 기재된 코드만 유효하며, 계약 체결 이후 코드의 변경, 추가 적용 또는 소급 적용은 불가하다.</p>
+        <p><span class="num-mark">⑤</span>본 계약서와 운영 설정서의 내용이 서로 다른 경우 본 계약서의 내용이 우선하며, 세부 운영 방식에 관한 사항은 운영 설정서에 따른다.</p>
+        <p><span class="num-mark">⑥</span>짝꿍코드, 후기 이벤트 등 할인 혜택을 허위 또는 부정한 방법으로 적용받은 경우 해당 혜택은 취소되며 수탁자는 그 차액을 정산할 수 있다. 위탁자는 후기 이벤트 참여 시 할인 등 경제적 대가를 제공받았음을 후기에 표기하여야 한다.</p>
+        <p><span class="num-mark">⑦</span>본 계약과 관련하여 분쟁이 발생한 경우 양 당사자는 우선 협의하여 해결하며, 협의가 이루어지지 않는 경우 관련 법령에 따른 관할 법원에서 해결한다.</p>
+      </div>
+    </div>
+
+    <!-- 10. 정산 -->
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">10</span>정산</div>
+      <div class="legal">
+        <p><span class="num-mark">①</span>잔금은 본식 종료 후 다음날까지(예식일 포함 2일 이내) 지급한다.</p>
+        <p><span class="num-mark">②</span>최종 정산금액은 계약금액에서 기납부된 계약금을 차감한 잔금에, 본 계약에 따른 추가금이 있는 경우 이를 더하고 본식 종료 후 확정되는 할인이 있는 경우 이를 차감하여 산정한다.</p>
+        <p><span class="num-mark">③</span>수탁자는 정산 시 정산 세부내역서(하객 수, 추가금, 할인 등 산출 내역)를 파일로 위탁자에게 전달한다.</p>
+        <p><span class="num-mark">④</span>정산금은 본 계약서에 기재된 계약금 납부 계좌로 계좌이체하는 방법으로 지급한다.</p>
+        <p><span class="num-mark">⑤</span>위탁자가 정산 세부내역에 이의가 있는 경우 세부내역서를 전달받은 후 지체 없이 수탁자에게 알려야 하며, 양 당사자는 협의하여 이를 조정한다.</p>
+        <p><span class="num-mark">⑥</span>현금영수증은 제3조에 따라 잔금 정산일 포함 5일 이내에 계약금과 잔금 기준으로 발행한다.</p>
+        <p><span class="num-mark">⑦</span>하객 수 및 축의금 집계는 수탁자의 접수 기록(축의봉투 접수 건수 및 계좌이체 건수)을 기준으로 하며, 위탁자는 정산 세부내역서를 통해 이를 확인할 수 있다.</p>
+        <p><span class="num-mark">⑧</span>위탁자가 잔금 지급 기한을 지난 경우 수탁자는 지급을 최고할 수 있으며, 지연된 기간에 대하여 법정이율에 따른 지연손해금을 청구할 수 있다.</p>
+      </div>
+    </div>
+
+    <!-- 11. 계약의 변경 및 연락 -->
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">11</span>계약의 변경 및 연락</div>
+      <div class="legal">
+        <p><span class="num-mark">①</span>예식일·예식시간·예식장 등 계약 내용이 변경되는 경우 위탁자는 변경 사실을 알게 된 즉시 수탁자에게 카카오톡·이메일 등으로 통지하여야 한다.</p>
+        <p><span class="num-mark">②</span>수탁자는 변경된 내용으로 서비스 제공이 가능한 경우 변경된 내용에 따라 계약을 진행하며, 변경된 내용으로 서비스를 제공할 수 없는 경우 기납부된 금액을 전액 환불한다.</p>
+        <p><span class="num-mark">③</span>수탁자의 귀책사유로 서비스 내용이나 일정이 변경되는 경우 수탁자는 위탁자에게 추가 비용을 요구하지 않는다.</p>
+        <p><span class="num-mark">④</span>위탁자의 요청에 따른 변경으로 서비스 시간이나 배치 인원이 증가하는 경우 양 당사자는 협의하여 추가금 등을 정산할 수 있다.</p>
+        <p><span class="num-mark">⑤</span>위탁자와 연락이 닿지 않아 서비스 제공에 필요한 확인이 불가능한 경우 수탁자는 기 제출된 운영 설정서와 계약 내용에 따라 서비스를 진행할 수 있으며, 수탁자의 고의 또는 중대한 과실이 없는 한 확인이 이루어지지 않아 발생한 사항에 대하여 책임을 지지 않는다.</p>
+        <p><span class="num-mark">⑥</span>서비스 제공이 개시된 후 위탁자의 사유로 서비스가 중단되거나 종료되는 경우 이미 제공된 서비스에 대한 대가는 정산한다.</p>
+      </div>
+    </div>
+
+    <!-- 12. 서비스 수행 및 협조사항 -->
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">12</span>서비스 수행 및 협조사항</div>
+      <div class="legal">
+        <p><span class="num-mark">①</span>수탁자는 서비스 제공을 위하여 파트너 등 인력을 배치하며, 서비스 품질이 유지되는 범위에서 배치 인원을 변경하거나 대체 인력을 투입할 수 있다.</p>
+        <p><span class="num-mark">②</span>위탁자는 원활한 서비스 제공을 위하여 접수대 위치 및 설치 공간의 확보, 예식장 측과의 사전 협의(출입 및 접수대 운영 승인 등), 하객 안내 등에 협조하여야 한다.</p>
+        <p><span class="num-mark">③</span>위탁자가 제공한 정보(예식 일시·장소, 연락처, 인계 대상자 등)가 사실과 다르거나 누락되어 발생한 문제에 대하여 수탁자는 고의 또는 중대한 과실이 없는 한 책임을 지지 않는다.</p>
+        <p><span class="num-mark">④</span>수탁자는 본식 종료 후 집계한 축의금을 위탁자가 사전에 지정한 인계 대상자에게 인계하며, 인계 시 인계 대상자의 서명을 받은 인계확인서를 작성한다. 인계 대상자와 인계 시점은 운영 설정서에 따르며, 변경하는 경우 위탁자는 사전에 수탁자에게 통지하여야 한다.</p>
+        <p><span class="num-mark">⑤</span>위탁자가 계약된 서비스 범위를 벗어나는 업무를 현장에서 요청하는 경우 수탁자는 이를 거절하거나 별도의 비용을 협의하여 청구할 수 있다.</p>
+        <p><span class="num-mark">⑥</span>인계확인서에 서명한 때에는 서명 당시 확인할 수 있었던 집계 내역에 관하여 인계확인서의 기재 내용을 기준으로 한다.</p>
+      </div>
+    </div>
+
+    <!-- 13. 영상 촬영 -->
+    <div class="card">
+      <div class="sec-title"><span class="sec-num">13</span>영상 촬영</div>
+      <div class="legal">
+        <p><span class="num-mark">①</span>수탁자는 서비스 범위에 따라 접수대 및 행사장 일부를 촬영할 수 있으며, 촬영의 목적은 축의금 접수·인계 과정의 기록 및 위탁자에 대한 영상 제공으로 한다.</p>
+        <p><span class="num-mark">②</span>위탁자는 하객이 촬영 사실을 알 수 있도록 수탁자가 제작·비치하는 하객 안내문에 촬영 고지 문구가 게재되는 것에 동의한다.</p>
+        <p><span class="num-mark">③</span>촬영 영상은 위탁자에게만 링크로 공유하며, 수탁자는 위탁자의 동의 없이 이를 제3자에게 제공하거나 홍보 목적으로 사용하지 않는다.</p>
+        <p><span class="num-mark">④</span>촬영 영상은 예식일로부터 3개월간 보관한 후 삭제하며, 위탁자는 보관 기간 내에 영상을 직접 내려받아 보관하여야 한다.</p>
+        <p><span class="num-mark">⑤</span>예식장의 촬영 제한 등으로 촬영이 어려운 경우 촬영 범위가 제한되거나 촬영이 이루어지지 않을 수 있으며, 수탁자는 이를 사전에 위탁자에게 안내한다.</p>
+        <p><span class="num-mark">⑥</span>잔금 정산이 완료되기 전에는 수탁자는 촬영 영상의 제공을 유보할 수 있다.</p>
       </div>
     </div>
 
@@ -828,38 +886,51 @@
       }
     }
 
-    // 추가금(인원/시간) 설정값 → 계약서 조항 문구 (화면 + PDF 공용)
+    // 추가금(추가 배치 인원 / 기준 업무시간 초과 시간) 설정값 → 계약서 조항 문구 (화면 + PDF 공용)
+    var EXTRA_BASE_HOURS = 3;
     function getExtraFeeInfo(){
       var enabled = document.getElementById('f-extra-enabled').checked;
+      var count = enabled ? Math.max(0, parseInt(document.getElementById('f-extra-person-count').value) || 0) : 0;
       var personFee = enabled ? (parseInt(document.getElementById('f-extra-person-fee').value) || 0) : 0;
-      var timeUnit = parseInt(document.getElementById('f-extra-time-unit').value) || 60;
+      var hours = enabled ? Math.max(0, parseFloat(document.getElementById('f-extra-hours').value) || 0) : 0;
       var timeFee = enabled ? (parseInt(document.getElementById('f-extra-time-fee').value) || 0) : 0;
-      var unitLabel = (timeUnit === 60) ? '1시간' : (timeUnit + '분');
+      var n = function(x){ return x.toLocaleString('ko-KR'); };
+      var total = Math.round(count * personFee + hours * timeFee);
+
+      var personClause, timeClause;
+      if(!enabled){
+        personClause = '추가 배치 인원 및 기준 업무시간(' + EXTRA_BASE_HOURS + '시간) 초과에 따른 추가금은 별도로 부과하지 않는다.';
+        timeClause = '';
+      } else {
+        personClause = count > 0
+          ? ('본 계약은 기준 배치 인원 외에 ' + count + '명이 추가로 배치될 예정이며, 추가 배치 인원에 대해서는 1인당 ' + n(personFee) + '원의 인원 추가금이 부과된다.')
+          : ('추가 배치 인원이 발생하는 경우 1인당 ' + n(personFee) + '원의 인원 추가금이 부과되며, 본 계약에는 현재 추가 배치 인원이 없다.');
+        timeClause = hours > 0
+          ? ('본 계약의 서비스 시간은 기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하여 ' + hours + '시간이 추가될 예정이며, 기준 업무시간을 초과한 시간에 대해서는 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과된다.')
+          : ('기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하는 경우 초과한 시간에 대해 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과되며, 본 계약에는 현재 추가 업무시간이 없다.');
+      }
       return {
-        enabled: enabled,
-        personFee: personFee, timeFee: timeFee, timeUnit: timeUnit, unitLabel: unitLabel,
-        personClause: !enabled
-          ? '인원 추가금 및 시간 추가금은 별도로 부과하지 않는다.'
-          : personFee > 0
-          ? ('계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 ' + personFee.toLocaleString('ko-KR') + '원씩 추가 과금된다.')
-          : '계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 별도의 추가금을 부과하지 않는다.',
-        timeClause: timeFee > 0
-          ? ('서비스 제공 시간이 계약 시 정해진 서비스 시간을 초과하는 경우 ' + unitLabel + '당 ' + timeFee.toLocaleString('ko-KR') + '원의 시간 추가금이 부과된다.')
-          : '서비스 제공 시간이 계약 시 정해진 서비스 시간을 초과하는 경우에도 별도의 시간 추가금은 부과하지 않는다.',
-        personRow: personFee > 0 ? ('기준인원 초과 1인당 ' + personFee.toLocaleString('ko-KR') + '원') : '해당 없음',
-        timeRow: timeFee > 0 ? (unitLabel + '당 ' + timeFee.toLocaleString('ko-KR') + '원') : '해당 없음'
+        enabled: enabled, count: count, personFee: personFee, hours: hours, timeFee: timeFee, total: total,
+        personClause: personClause,
+        timeClause: timeClause,
+        settleClause: '위 추가 배치 인원 및 추가 업무시간은 현재 예정 사항이며, 실제 추가금은 본식 종료 후 실제 배치 인원과 초과 시간을 기준으로 잔금 정산 시 함께 정산한다.',
+        countRow: enabled ? (count + '명 (1인당 ' + n(personFee) + '원)') : '해당 없음',
+        hoursRow: enabled ? (hours + '시간 (기준 ' + EXTRA_BASE_HOURS + '시간 초과분, 1시간당 ' + n(timeFee) + '원)') : '해당 없음',
+        totalRow: enabled ? (n(total) + '원 (실제 금액은 정산 시 확정)') : '해당 없음'
       };
     }
     function momentWorksUpdateExtraFees(){
       var info = getExtraFeeInfo();
-      ['f-extra-person-fee', 'f-extra-time-unit', 'f-extra-time-fee'].forEach(function(id){
+      ['f-extra-person-count', 'f-extra-person-fee', 'f-extra-hours', 'f-extra-time-fee'].forEach(function(id){
         document.getElementById(id).disabled = !info.enabled;
       });
+      document.getElementById('f-extra-total').value = info.enabled ? info.total.toLocaleString('ko-KR') : '';
+      document.getElementById('clause-extra-person').textContent = info.personClause;
+      document.getElementById('clause-extra-time').textContent = info.timeClause;
       // 추가금 "없음"이면 시간 추가금/정산 조항은 숨김
       document.getElementById('clause-extra-time-wrap').style.display = info.enabled ? '' : 'none';
       document.getElementById('clause-extra-settle-wrap').style.display = info.enabled ? '' : 'none';
-      document.getElementById('clause-extra-person').textContent = info.personClause;
-      document.getElementById('clause-extra-time').textContent = info.timeClause;
+      document.getElementById('clause-extra-settle').textContent = info.settleClause;
     }
     momentWorksUpdateExtraFees();
 
@@ -1203,11 +1274,11 @@
         signerName: v('f-signer-name'),
         signerPhone: v('f-signer-phone'),
         extraEnabled: c('f-extra-enabled') ? '있음' : '없음',
+        extraPersonCount: v('f-extra-person-count'),
         extraPersonFee: v('f-extra-person-fee'),
-        extraTimeUnit: v('f-extra-time-unit'),
+        extraHours: v('f-extra-hours'),
         extraTimeFee: v('f-extra-time-fee'),
-        privacyAgree: c('f-privacy-agree'),
-        marketingAgree: c('f-marketing-agree')
+        extraTotal: v('f-extra-total')
       };
     }
 
@@ -1286,8 +1357,9 @@
       pdfRowFull(ctx, '잔금 (예식일 포함 2일 이내 정산)', fmtMoney(v('f-balance')) + '원');
       var extraInfo = getExtraFeeInfo();
       pdfRowFull(ctx, '추가금 적용', extraInfo.enabled ? '있음' : '없음');
-      pdfRowFull(ctx, '인원 추가금', extraInfo.personRow);
-      pdfRowFull(ctx, '시간 추가금', extraInfo.timeRow);
+      pdfRowFull(ctx, '추가 배치 인원 (예정)', extraInfo.countRow);
+      pdfRowFull(ctx, '추가 업무시간 (예정)', extraInfo.hoursRow);
+      pdfRowFull(ctx, '예상 추가금 합계', extraInfo.totalRow);
       ctx.y -= 4;
       pdfDrawParagraph(ctx, '계약금 납부 계좌: 카카오뱅크 3333-37-9293260 / 예금주: 김현관(모먼트웍스)', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
       pdfDrawParagraph(ctx, '잔금은 할인 혜택 적용에 따라 변동(차감)될 수 있습니다.', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
@@ -1300,11 +1372,12 @@
         '(1) 본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.',
         '(2) 위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.',
         '(3) 축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.',
-        '(4) ' + extraInfo.personClause,
-        '(5) 하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.'
+        '(4) 계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.',
+        '(5) 하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.',
+        '(6) ' + extraInfo.personClause
       ].concat(extraInfo.enabled ? [
-        '(6) ' + extraInfo.timeClause,
-        '(7) 인원 추가금 및 시간 추가금은 본식 종료 후 잔금 정산 시 함께 정산한다.'
+        '(7) ' + extraInfo.timeClause,
+        '(8) ' + extraInfo.settleClause
       ] : []));
 
       // ===== 5. 취소 및 환불 규정 =====
@@ -1324,6 +1397,12 @@
       pdfRowFull(ctx, d60Label, '계약금액의 100%', cutLabelW, cutValueW);
       pdfRowFull(ctx, d30Label, '계약금액의 50%', cutLabelW, cutValueW);
       pdfRowFull(ctx, d29Label, '계약금액 환불 불가', cutLabelW, cutValueW);
+      ctx.y -= 8;
+      pdfDrawParaList(ctx, [
+        '(1) 위 환불 비율은 위탁자가 실제 납부한 금액(계약금 및 기납부 잔금)을 기준으로 적용하며, 위탁자가 납부한 금액을 초과하여 환불하지 않는다.',
+        '(2) 취소는 위탁자가 수탁자에게 카카오톡·이메일 등으로 취소 의사를 통지한 날을 기준으로 하며, 환불금은 취소가 확정된 날로부터 3영업일 이내에 위탁자가 지정한 계좌로 지급한다.',
+        '(3) 위탁자는 계약서를 교부받은 날부터 7일 이내에 청약을 철회할 수 있으며, 이 경우 위 환불 규정에도 불구하고 수탁자는 기납부된 금액을 전액 환급한다. 다만 수탁자의 서비스 제공이 이미 개시된 경우 등 「전자상거래 등에서의 소비자보호에 관한 법률」에서 청약철회를 제한하는 경우에는 그러하지 아니하다.'
+      ]);
 
       // ===== 6. 수탁자의 귀책사유에 따른 계약 해지 및 손해배상 =====
       pdfDrawSectionTitle(ctx, '6. 수탁자의 귀책사유에 따른 계약 해지 및 손해배상');
@@ -1337,23 +1416,18 @@
       pdfDrawParaList(ctx, [
         '(1) 수탁자는 계약된 범위 내에서 선량한 관리자의 주의의무를 다하여 서비스를 제공한다.',
         '(2) 축의금은 기록 후 대리인(사전협의)에게 인계하며, 인계확인서 서명 완료 시 관리 책임은 위탁자에게 이전된다.',
-        '(3) 천재지변 등 불가항력 사유는 상호 협의한다.'
+        '(3) 천재지변 등 불가항력 사유는 상호 협의한다.',
+        '(4) 수탁자의 책임은 위탁자에게 현실적으로 발생한 통상의 손해에 한하며, 수탁자의 고의 또는 중대한 과실이 없는 한 간접손해, 특별손해 및 예식과 관련하여 위탁자가 별도로 부담한 비용에 대해서는 책임을 지지 않는다.',
+        '(5) 천재지변 등 불가항력 또는 예식장의 출입·촬영 제한 등 수탁자가 통제할 수 없는 사유로 서비스 제공이 제한되는 경우 수탁자는 책임을 지지 않으며, 양 당사자는 협의하여 제공 가능한 범위에서 서비스를 진행하거나 계약을 조정한다.'
       ]);
 
       // ===== 8. 개인정보 =====
       pdfDrawSectionTitle(ctx, '8. 개인정보');
       pdfDrawParaList(ctx, [
         '(1) 수탁자는 서비스 제공 목적 외에는 개인정보를 사용하지 않으며 관련 법령에 따라 관리한다.',
-        '(2) 수탁자는 계약 체결 및 서비스 제공을 위하여 다음과 같이 개인정보를 수집·이용한다.',
-        '· 수집 항목: 계약자·신랑·신부의 성함, 연락처, 예식 일시 및 장소, 계약금 입금 정보',
-        '· 이용 목적: 계약 체결 및 이행, 서비스 제공, 대금 정산, 본식 관련 연락 및 안내',
-        '· 보유 및 이용 기간: 서비스 종료 후 관련 법령에서 정한 기간(계약 및 대금결제 기록 5년) 동안 보관한 후 지체 없이 파기한다.',
-        '(3) 수탁자는 위탁자의 동의 없이 개인정보를 제3자에게 제공하지 않는다. 다만 관련 법령에 따라 제공이 요구되는 경우에는 예외로 한다.',
-        '(4) 위탁자는 개인정보 수집·이용에 대한 동의를 거부할 권리가 있으며, 필수 항목에 동의하지 않는 경우 계약 체결 및 서비스 제공이 제한될 수 있다.',
-        '(5) 위탁자가 작성한 계약·본식 후기 및 후기 이벤트 참여 내용은 수탁자의 홍보 목적(SNS, 홈페이지 등)으로 활용될 수 있으며, 이 경우 예식일 등 개인을 특정할 수 있는 정보는 노출하지 않는다. 해당 활용에 동의하지 않더라도 서비스 이용에는 불이익이 없다.'
+        '(2) 개인정보의 수집·이용 및 활용에 관한 동의는 위탁자가 제출하는 「Moment Works 축의대 대행 운영 설정서」 작성 시 별도로 받으며, 위탁자는 운영 설정서 작성 시 해당 사항을 확인하고 동의 여부를 표시하여야 한다.',
+        '(3) 위탁자는 신랑·신부 등 제3자의 개인정보를 수탁자에게 제공하는 경우, 해당 정보주체에게 제공 사실과 이용 목적을 안내하고 필요한 동의를 받았음을 확인한다.'
       ]);
-      pdfRowFull(ctx, '개인정보 수집·이용 동의 (필수)', document.getElementById('f-privacy-agree').checked ? '동의함' : '미동의');
-      pdfRowFull(ctx, '후기 등 홍보 활용 동의 (선택)', document.getElementById('f-marketing-agree').checked ? '동의함' : '동의하지 않음');
 
       // ===== 9. 기타사항 =====
       pdfDrawSectionTitle(ctx, '9. 기타사항');
@@ -1361,7 +1435,56 @@
         '(1) 세부 운영사항은 고객이 제출한 「Moment Works 축의대 대행 운영 설정서」에 따른다.',
         '(2) 운영 설정서에 기재된 내용은 본 계약의 일부로 간주하며, 양 당사자는 해당 내용에 따라 서비스를 진행한다.',
         '(3) 계약 리뷰 이벤트는 계약일로부터 3개월 이내 작성하여야 하며, 본식 진행 리뷰 이벤트는 예식일로부터 2개월 이내 작성하여야 한다. 해당 기간이 경과한 경우에는 리뷰 이벤트 참여 및 혜택 제공이 제한될 수 있다.',
-        '(4) 계약자 할인 짝꿍코드는 계약 체결 시 계약서에 기재된 코드만 유효하며, 계약 체결 이후 코드의 변경, 추가 적용 또는 소급 적용은 불가하다.'
+        '(4) 계약자 할인 짝꿍코드는 계약 체결 시 계약서에 기재된 코드만 유효하며, 계약 체결 이후 코드의 변경, 추가 적용 또는 소급 적용은 불가하다.',
+        '(5) 본 계약서와 운영 설정서의 내용이 서로 다른 경우 본 계약서의 내용이 우선하며, 세부 운영 방식에 관한 사항은 운영 설정서에 따른다.',
+        '(6) 짝꿍코드, 후기 이벤트 등 할인 혜택을 허위 또는 부정한 방법으로 적용받은 경우 해당 혜택은 취소되며 수탁자는 그 차액을 정산할 수 있다. 위탁자는 후기 이벤트 참여 시 할인 등 경제적 대가를 제공받았음을 후기에 표기하여야 한다.',
+        '(7) 본 계약과 관련하여 분쟁이 발생한 경우 양 당사자는 우선 협의하여 해결하며, 협의가 이루어지지 않는 경우 관련 법령에 따른 관할 법원에서 해결한다.'
+      ]);
+
+      // ===== 10. 정산 =====
+      pdfDrawSectionTitle(ctx, '10. 정산');
+      pdfDrawParaList(ctx, [
+        '(1) 잔금은 본식 종료 후 다음날까지(예식일 포함 2일 이내) 지급한다.',
+        '(2) 최종 정산금액은 계약금액에서 기납부된 계약금을 차감한 잔금에, 본 계약에 따른 추가금이 있는 경우 이를 더하고 본식 종료 후 확정되는 할인이 있는 경우 이를 차감하여 산정한다.',
+        '(3) 수탁자는 정산 시 정산 세부내역서(하객 수, 추가금, 할인 등 산출 내역)를 파일로 위탁자에게 전달한다.',
+        '(4) 정산금은 본 계약서에 기재된 계약금 납부 계좌로 계좌이체하는 방법으로 지급한다.',
+        '(5) 위탁자가 정산 세부내역에 이의가 있는 경우 세부내역서를 전달받은 후 지체 없이 수탁자에게 알려야 하며, 양 당사자는 협의하여 이를 조정한다.',
+        '(6) 현금영수증은 제3조에 따라 잔금 정산일 포함 5일 이내에 계약금과 잔금 기준으로 발행한다.',
+        '(7) 하객 수 및 축의금 집계는 수탁자의 접수 기록(축의봉투 접수 건수 및 계좌이체 건수)을 기준으로 하며, 위탁자는 정산 세부내역서를 통해 이를 확인할 수 있다.',
+        '(8) 위탁자가 잔금 지급 기한을 지난 경우 수탁자는 지급을 최고할 수 있으며, 지연된 기간에 대하여 법정이율에 따른 지연손해금을 청구할 수 있다.'
+      ]);
+
+      // ===== 11. 계약의 변경 및 연락 =====
+      pdfDrawSectionTitle(ctx, '11. 계약의 변경 및 연락');
+      pdfDrawParaList(ctx, [
+        '(1) 예식일·예식시간·예식장 등 계약 내용이 변경되는 경우 위탁자는 변경 사실을 알게 된 즉시 수탁자에게 카카오톡·이메일 등으로 통지하여야 한다.',
+        '(2) 수탁자는 변경된 내용으로 서비스 제공이 가능한 경우 변경된 내용에 따라 계약을 진행하며, 변경된 내용으로 서비스를 제공할 수 없는 경우 기납부된 금액을 전액 환불한다.',
+        '(3) 수탁자의 귀책사유로 서비스 내용이나 일정이 변경되는 경우 수탁자는 위탁자에게 추가 비용을 요구하지 않는다.',
+        '(4) 위탁자의 요청에 따른 변경으로 서비스 시간이나 배치 인원이 증가하는 경우 양 당사자는 협의하여 추가금 등을 정산할 수 있다.',
+        '(5) 위탁자와 연락이 닿지 않아 서비스 제공에 필요한 확인이 불가능한 경우 수탁자는 기 제출된 운영 설정서와 계약 내용에 따라 서비스를 진행할 수 있으며, 수탁자의 고의 또는 중대한 과실이 없는 한 확인이 이루어지지 않아 발생한 사항에 대하여 책임을 지지 않는다.',
+        '(6) 서비스 제공이 개시된 후 위탁자의 사유로 서비스가 중단되거나 종료되는 경우 이미 제공된 서비스에 대한 대가는 정산한다.'
+      ]);
+
+      // ===== 12. 서비스 수행 및 협조사항 =====
+      pdfDrawSectionTitle(ctx, '12. 서비스 수행 및 협조사항');
+      pdfDrawParaList(ctx, [
+        '(1) 수탁자는 서비스 제공을 위하여 파트너 등 인력을 배치하며, 서비스 품질이 유지되는 범위에서 배치 인원을 변경하거나 대체 인력을 투입할 수 있다.',
+        '(2) 위탁자는 원활한 서비스 제공을 위하여 접수대 위치 및 설치 공간의 확보, 예식장 측과의 사전 협의(출입 및 접수대 운영 승인 등), 하객 안내 등에 협조하여야 한다.',
+        '(3) 위탁자가 제공한 정보(예식 일시·장소, 연락처, 인계 대상자 등)가 사실과 다르거나 누락되어 발생한 문제에 대하여 수탁자는 고의 또는 중대한 과실이 없는 한 책임을 지지 않는다.',
+        '(4) 수탁자는 본식 종료 후 집계한 축의금을 위탁자가 사전에 지정한 인계 대상자에게 인계하며, 인계 시 인계 대상자의 서명을 받은 인계확인서를 작성한다. 인계 대상자와 인계 시점은 운영 설정서에 따르며, 변경하는 경우 위탁자는 사전에 수탁자에게 통지하여야 한다.',
+        '(5) 위탁자가 계약된 서비스 범위를 벗어나는 업무를 현장에서 요청하는 경우 수탁자는 이를 거절하거나 별도의 비용을 협의하여 청구할 수 있다.',
+        '(6) 인계확인서에 서명한 때에는 서명 당시 확인할 수 있었던 집계 내역에 관하여 인계확인서의 기재 내용을 기준으로 한다.'
+      ]);
+
+      // ===== 13. 영상 촬영 =====
+      pdfDrawSectionTitle(ctx, '13. 영상 촬영');
+      pdfDrawParaList(ctx, [
+        '(1) 수탁자는 서비스 범위에 따라 접수대 및 행사장 일부를 촬영할 수 있으며, 촬영의 목적은 축의금 접수·인계 과정의 기록 및 위탁자에 대한 영상 제공으로 한다.',
+        '(2) 위탁자는 하객이 촬영 사실을 알 수 있도록 수탁자가 제작·비치하는 하객 안내문에 촬영 고지 문구가 게재되는 것에 동의한다.',
+        '(3) 촬영 영상은 위탁자에게만 링크로 공유하며, 수탁자는 위탁자의 동의 없이 이를 제3자에게 제공하거나 홍보 목적으로 사용하지 않는다.',
+        '(4) 촬영 영상은 예식일로부터 3개월간 보관한 후 삭제하며, 위탁자는 보관 기간 내에 영상을 직접 내려받아 보관하여야 한다.',
+        '(5) 예식장의 촬영 제한 등으로 촬영이 어려운 경우 촬영 범위가 제한되거나 촬영이 이루어지지 않을 수 있으며, 수탁자는 이를 사전에 위탁자에게 안내한다.',
+        '(6) 잔금 정산이 완료되기 전에는 수탁자는 촬영 영상의 제공을 유보할 수 있다.'
       ]);
 
       // ===== 계약일자 및 서명 =====
@@ -1421,10 +1544,6 @@
       }
       if(!name || !phone){
         alert('계약자 성함과 연락처는 필수 입력 항목입니다.');
-        return;
-      }
-      if(!document.getElementById('f-privacy-agree').checked){
-        alert('개인정보 수집·이용 동의(필수)에 체크해 주세요.');
         return;
       }
       if(!agree){
