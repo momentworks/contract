@@ -428,7 +428,7 @@
           <input type="number" id="f-extra-time-fee" value="50000" min="0" oninput="momentWorksUpdateExtraFees()">
         </div>
       </div>
-      <p class="hint" style="margin:-6px 0 10px;">※ 기준 인원(위 기준인원)을 초과한 하객은 예상 초과 인원은 계약 시점의 예상 수치이며, 실제 초과 인원은 본식 종료 후 집계된 하객 수 기준으로 정산 시 확정됩니다. 기준 업무시간은 3시간이며, 이를 초과한 시간에 대해 시간 추가금이 적용됩니다. 금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
+      <p class="hint" style="margin:-6px 0 10px;">※ 예상 초과 인원은 계약 시점의 예상 수치이며, 실제 초과 인원은 본식 종료 후 집계된 하객 수 기준으로 정산 시 확정됩니다. 기준 업무시간은 3시간이며, 시간 추가금은 계약자와 사전에 협의한 경우에만 적용됩니다. 금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
       <div class="field">
         <label for="f-extra-total">예상 추가금 합계 (원) <span style="color:var(--muted);font-weight:400;">※ 실제 금액은 본식 종료 후 정산 시 확정</span></label>
         <input type="text" id="f-extra-total" readonly placeholder="0">
@@ -939,8 +939,8 @@
           ? ('계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 ' + n(guestFee) + '원씩 추가 과금된다.')
           : '계약 시 정해진 기준 인원을 초과하는 인원에 대한 추가금은 별도로 부과하지 않는다.';
         timeClause = hours > 0
-          ? ('본 계약의 서비스 시간은 기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하여 ' + hours + '시간이 추가될 예정이며, 기준 업무시간을 초과한 시간에 대해서는 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과된다.')
-          : ('기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하는 경우 초과한 시간에 대해 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과되며, 본 계약에는 현재 추가 업무시간이 없다.');
+          ? ('본 계약의 서비스 시간은 기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하여 ' + hours + '시간이 추가될 예정이며, 기준 업무시간 초과에 따른 시간 추가금은 위탁자와 수탁자가 사전에 협의한 경우에 한하여 성립하고, 협의된 초과 시간에 대해 1시간당 ' + n(timeFee) + '원이 부과된다.')
+          : ('기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하는 경우의 시간 추가금은 위탁자와 수탁자가 사전에 협의한 경우에 한하여 성립하고, 협의된 초과 시간에 대해 1시간당 ' + n(timeFee) + '원이 부과되며, 본 계약에는 현재 협의된 추가 업무시간이 없다.');
       }
       return {
         enabled: enabled, count: count, personFee: personFee, guestFee: guestFee, guestCount: guestCount,
@@ -948,7 +948,7 @@
         guestRow: enabled ? (guestFee > 0 ? ('예상 ' + guestCount + '명 (1인당 ' + n(guestFee) + '원, 실제 인원은 본식 종료 후 집계)') : '부과하지 않음') : '해당 없음', hours: hours, timeFee: timeFee, total: total,
         personClause: personClause,
         timeClause: timeClause,
-        settleClause: '위 추가 배치 인원 및 추가 업무시간은 현재 예정 사항이며, 실제 추가금은 본식 종료 후 실제 배치 인원과 초과 시간을 기준으로 잔금 정산 시 함께 정산한다.',
+        settleClause: '위 추가 배치 인원 및 추가 업무시간은 현재 예정 사항이며, 실제 추가금은 본식 종료 후 실제 배치 인원과 사전에 협의된 초과 시간을 기준으로 잔금 정산 시 함께 정산한다.',
         countRow: enabled ? (count + '명 (1인당 ' + n(personFee) + '원)') : '해당 없음',
         hoursRow: enabled ? (hours + '시간 (기준 ' + EXTRA_BASE_HOURS + '시간 초과분, 1시간당 ' + n(timeFee) + '원)') : '해당 없음',
         totalRow: enabled ? (n(total) + '원 (실제 금액은 정산 시 확정)') : '해당 없음'
