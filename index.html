@@ -107,6 +107,13 @@
   }
 
   /* PAYMENT BOX */
+  .total-box{border:1px solid var(--line, #e5ddd5);border-radius:10px;padding:14px 16px;margin:14px 0;background:#faf7f4;}
+  .total-box .t-title{font-size:13px;font-weight:700;color:var(--wine);margin-bottom:8px;}
+  .total-box .t-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:5px 0;border-bottom:1px dashed #e5ddd5;}
+  .total-box .t-row:last-child{border-bottom:none;}
+  .total-box .t-row.t-strong{font-weight:700;font-size:14px;color:var(--wine);}
+  .total-box .t-row span:last-child{text-align:right;white-space:nowrap;}
+  .total-box .t-note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.5;}
   .pay-box{
     background:var(--ivory-soft);border:1px dashed #D8CFBA;border-radius:6px;
     padding:14px 16px;margin-top:10px;font-size:12.5px;color:#4A443C;line-height:1.85;
@@ -404,6 +411,16 @@
       </div>
       <div class="field-row">
         <div class="field">
+          <label for="f-extra-guest-count">예상 초과 인원 (명)</label>
+          <input type="number" id="f-extra-guest-count" value="0" min="0" oninput="momentWorksUpdateExtraFees()">
+        </div>
+        <div class="field">
+          <label for="f-extra-guest-fee">기준 인원 초과 1인당 추가금 (원)</label>
+          <input type="number" id="f-extra-guest-fee" value="1000" min="0" oninput="momentWorksUpdateExtraFees()">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
           <label for="f-extra-hours">예상 추가 업무시간 (시간)</label>
           <input type="number" id="f-extra-hours" value="0" min="0" step="0.5" oninput="momentWorksUpdateExtraFees()">
         </div>
@@ -412,10 +429,20 @@
           <input type="number" id="f-extra-time-fee" value="50000" min="0" oninput="momentWorksUpdateExtraFees()">
         </div>
       </div>
-      <p class="hint" style="margin:-6px 0 10px;">※ 기준 업무시간은 3시간이며, 이를 초과한 시간에 대해 시간 추가금이 적용됩니다. 금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
+      <p class="hint" style="margin:-6px 0 10px;">※ 기준 인원(위 기준인원)을 초과한 하객은 예상 초과 인원은 계약 시점의 예상 수치이며, 실제 초과 인원은 본식 종료 후 집계된 하객 수 기준으로 정산 시 확정됩니다. 기준 업무시간은 3시간이며, 이를 초과한 시간에 대해 시간 추가금이 적용됩니다. 금액은 자유롭게 수정할 수 있으며, 0원 입력 시 부과하지 않습니다.</p>
       <div class="field">
         <label for="f-extra-total">예상 추가금 합계 (원) <span style="color:var(--muted);font-weight:400;">※ 실제 금액은 본식 종료 후 정산 시 확정</span></label>
         <input type="text" id="f-extra-total" readonly placeholder="0">
+      </div>
+
+      <div class="total-box" id="total-box">
+        <div class="t-title">총 결제금액 요약</div>
+        <div class="t-row"><span>계약금액 (할인 적용)</span><span id="t-contract">-</span></div>
+        <div class="t-row"><span>예상 추가금 합계</span><span id="t-extra">-</span></div>
+        <div class="t-row t-strong"><span>총 예상 금액</span><span id="t-grand">-</span></div>
+        <div class="t-row"><span>계약금 (입금 완료 시 차감)</span><span id="t-deposit">-</span></div>
+        <div class="t-row t-strong"><span>예상 잔금 (예식일 포함 2일 이내 정산)</span><span id="t-balance">-</span></div>
+        <p class="t-note">※ 예상 추가금은 실제 배치 인원·초과 시간·초과 하객 수에 따라 정산 시 확정되며, 하객 규모별 맞춤 할인은 정산 시 별도 차감됩니다.</p>
       </div>
 
       <div class="pay-box">
@@ -433,7 +460,7 @@
         <p><span class="num-mark">①</span>본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.</p>
         <p><span class="num-mark">②</span>위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.</p>
         <p><span class="num-mark">③</span>축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.</p>
-        <p><span class="num-mark">④</span>계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.</p>
+        <p><span class="num-mark">④</span><span id="clause-extra-guest"></span></p>
         <p><span class="num-mark">⑤</span>하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.</p>
         <p><span class="num-mark">⑥</span><span id="clause-extra-person"></span></p>
         <p id="clause-extra-time-wrap"><span class="num-mark">⑦</span><span id="clause-extra-time"></span></p>
@@ -895,23 +922,31 @@
       var personFee = enabled ? (parseInt(document.getElementById('f-extra-person-fee').value) || 0) : 0;
       var hours = enabled ? Math.max(0, parseFloat(document.getElementById('f-extra-hours').value) || 0) : 0;
       var timeFee = enabled ? (parseInt(document.getElementById('f-extra-time-fee').value) || 0) : 0;
+      var guestFee = enabled ? (parseInt(document.getElementById('f-extra-guest-fee').value) || 0) : 0;
+      var guestCount = enabled ? Math.max(0, parseInt(document.getElementById('f-extra-guest-count').value) || 0) : 0;
       var n = function(x){ return x.toLocaleString('ko-KR'); };
-      var total = Math.round(count * personFee + hours * timeFee);
+      var total = Math.round(count * personFee + hours * timeFee + guestCount * guestFee);
 
-      var personClause, timeClause;
+      var personClause, timeClause, guestClause;
       if(!enabled){
         personClause = '추가 배치 인원 및 기준 업무시간(' + EXTRA_BASE_HOURS + '시간) 초과에 따른 추가금은 별도로 부과하지 않는다.';
         timeClause = '';
+        guestClause = '계약 시 정해진 기준 인원을 초과하는 인원에 대한 추가금은 별도로 부과하지 않는다.';
       } else {
         personClause = count > 0
           ? ('본 계약은 기준 배치 인원 외에 ' + count + '명이 추가로 배치될 예정이며, 추가 배치 인원에 대해서는 1인당 ' + n(personFee) + '원의 인원 추가금이 부과된다.')
           : ('추가 배치 인원이 발생하는 경우 1인당 ' + n(personFee) + '원의 인원 추가금이 부과되며, 본 계약에는 현재 추가 배치 인원이 없다.');
+        guestClause = guestFee > 0
+          ? ('계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 ' + n(guestFee) + '원씩 추가 과금된다.')
+          : '계약 시 정해진 기준 인원을 초과하는 인원에 대한 추가금은 별도로 부과하지 않는다.';
         timeClause = hours > 0
           ? ('본 계약의 서비스 시간은 기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하여 ' + hours + '시간이 추가될 예정이며, 기준 업무시간을 초과한 시간에 대해서는 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과된다.')
           : ('기준 업무시간 ' + EXTRA_BASE_HOURS + '시간을 초과하는 경우 초과한 시간에 대해 1시간당 ' + n(timeFee) + '원의 시간 추가금이 부과되며, 본 계약에는 현재 추가 업무시간이 없다.');
       }
       return {
-        enabled: enabled, count: count, personFee: personFee, hours: hours, timeFee: timeFee, total: total,
+        enabled: enabled, count: count, personFee: personFee, guestFee: guestFee, guestCount: guestCount,
+        guestClause: guestClause,
+        guestRow: enabled ? (guestFee > 0 ? ('예상 ' + guestCount + '명 (1인당 ' + n(guestFee) + '원, 실제 인원은 본식 종료 후 집계)') : '부과하지 않음') : '해당 없음', hours: hours, timeFee: timeFee, total: total,
         personClause: personClause,
         timeClause: timeClause,
         settleClause: '위 추가 배치 인원 및 추가 업무시간은 현재 예정 사항이며, 실제 추가금은 본식 종료 후 실제 배치 인원과 초과 시간을 기준으로 잔금 정산 시 함께 정산한다.',
@@ -922,16 +957,18 @@
     }
     function momentWorksUpdateExtraFees(){
       var info = getExtraFeeInfo();
-      ['f-extra-person-count', 'f-extra-person-fee', 'f-extra-hours', 'f-extra-time-fee'].forEach(function(id){
+      ['f-extra-person-count', 'f-extra-person-fee', 'f-extra-guest-fee', 'f-extra-guest-count', 'f-extra-hours', 'f-extra-time-fee'].forEach(function(id){
         document.getElementById(id).disabled = !info.enabled;
       });
       document.getElementById('f-extra-total').value = info.enabled ? info.total.toLocaleString('ko-KR') : '';
+      document.getElementById('clause-extra-guest').textContent = info.guestClause;
       document.getElementById('clause-extra-person').textContent = info.personClause;
       document.getElementById('clause-extra-time').textContent = info.timeClause;
       // 추가금 "없음"이면 시간 추가금/정산 조항은 숨김
       document.getElementById('clause-extra-time-wrap').style.display = info.enabled ? '' : 'none';
       document.getElementById('clause-extra-settle-wrap').style.display = info.enabled ? '' : 'none';
       document.getElementById('clause-extra-settle').textContent = info.settleClause;
+      momentWorksUpdateSummary();
     }
     momentWorksUpdateExtraFees();
 
@@ -940,6 +977,27 @@
       var deposit = parseInt(document.getElementById('f-deposit').value) || 0;
       var balance = total - deposit;
       document.getElementById('f-balance').value = total > 0 ? (balance > 0 ? balance : 0) : '';
+      momentWorksUpdateSummary();
+    }
+
+    // 총 결제금액 요약 (계약금액 + 예상 추가금 - 계약금)
+    function getPaymentTotals(){
+      var total = parseInt(document.getElementById('f-total').value) || 0;
+      var deposit = parseInt(document.getElementById('f-deposit').value) || 0;
+      var extra = getExtraFeeInfo().total;
+      var grand = total + extra;
+      var balance = Math.max(0, grand - deposit);
+      return { total: total, extra: extra, grand: grand, deposit: deposit, balance: balance };
+    }
+    function momentWorksUpdateSummary(){
+      if(!document.getElementById('t-grand')) return;
+      var t = getPaymentTotals(), has = t.total > 0;
+      var f = function(x){ return has ? x.toLocaleString('ko-KR') + '원' : '-'; };
+      document.getElementById('t-contract').textContent = f(t.total);
+      document.getElementById('t-extra').textContent = f(t.extra);
+      document.getElementById('t-grand').textContent = f(t.grand);
+      document.getElementById('t-deposit').textContent = has ? '- ' + t.deposit.toLocaleString('ko-KR') + '원' : '-';
+      document.getElementById('t-balance').textContent = f(t.balance);
     }
 
     function buildContractSummary(){
@@ -970,9 +1028,12 @@
         '추가 할인: ' + (document.getElementById('f-manual-discount-enabled').checked ? (v('f-manual-discount-amount') + '원') : '해당 없음'),
         '특별 할인 금액: ' + v('f-special-discount') + '원',
         '추가금 적용: ' + (getExtraFeeInfo().enabled ? '있음' : '없음'),
+        '기준 인원 초과 추가금: ' + getExtraFeeInfo().guestRow,
         '추가 배치 인원(예정): ' + getExtraFeeInfo().countRow,
         '추가 업무시간(예정): ' + getExtraFeeInfo().hoursRow,
         '예상 추가금 합계: ' + getExtraFeeInfo().totalRow,
+        '총 예상 금액: ' + getPaymentTotals().grand.toLocaleString('ko-KR') + '원 (계약금액 + 예상 추가금)',
+        '예상 잔금: ' + getPaymentTotals().balance.toLocaleString('ko-KR') + '원 (총 예상 금액 - 계약금)',
         '',
         '▷ 계약일자 및 서명',
         '계약일자: ' + v('f-contract-date'),
@@ -1286,9 +1347,13 @@
         extraEnabled: c('f-extra-enabled') ? '있음' : '없음',
         extraPersonCount: v('f-extra-person-count'),
         extraPersonFee: v('f-extra-person-fee'),
+        extraGuestFee: v('f-extra-guest-fee'),
         extraHours: v('f-extra-hours'),
         extraTimeFee: v('f-extra-time-fee'),
-        extraTotal: v('f-extra-total')
+        extraGuestCount: v('f-extra-guest-count'),
+        extraTotal: v('f-extra-total'),
+        expectedTotal: String(getPaymentTotals().grand),
+        expectedBalance: String(getPaymentTotals().balance)
       };
     }
 
@@ -1368,9 +1433,13 @@
       pdfRowFull(ctx, '잔금 (예식일 포함 2일 이내 정산)', fmtMoney(v('f-balance')) + '원');
       var extraInfo = getExtraFeeInfo();
       pdfRowFull(ctx, '추가금 적용', extraInfo.enabled ? '있음' : '없음');
+      pdfRowFull(ctx, '기준 인원 초과 추가금', extraInfo.guestRow);
       pdfRowFull(ctx, '추가 배치 인원 (예정)', extraInfo.countRow);
       pdfRowFull(ctx, '추가 업무시간 (예정)', extraInfo.hoursRow);
       pdfRowFull(ctx, '예상 추가금 합계', extraInfo.totalRow);
+      var payT = getPaymentTotals();
+      pdfRowFull(ctx, '총 예상 금액 (계약금액 + 예상 추가금)', fmtMoney(payT.grand) + '원');
+      pdfRowFull(ctx, '예상 잔금 (총 예상 금액 - 계약금)', fmtMoney(payT.balance) + '원');
       ctx.y -= 4;
       pdfDrawParagraph(ctx, '계약금 납부 계좌: 카카오뱅크 3333-37-9293260 / 예금주: 김현관(모먼트웍스)', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
       pdfDrawParagraph(ctx, '잔금은 할인 혜택 적용에 따라 변동(차감)될 수 있습니다.', { size: 8.5, lineH: 12, color: PDF_C_MUTED });
@@ -1383,7 +1452,7 @@
         '(1) 본 계약은 위탁자가 계약 내용을 확인한 후 계약금을 납부한 시점에 성립한 것으로 본다.',
         '(2) 위탁자가 계약금을 납부한 경우, 본 계약의 모든 내용을 충분히 확인하고 이에 동의한 것으로 본다. 또한 계약금의 납부는 계약 내용 또는 날인에 갈음하는 의사표시로 보며, 별도의 서명 또는 날인이 없더라도 본 계약은 유효하게 성립하고 그 효력을 가진다.',
         '(3) 축의대 서비스 이용 대금 중 계약금은 계약 진행 시 정해진 금액에 대해 일시금으로 지불하고, 잔금은 본식 종료 후 다음날까지 지급한다.',
-        '(4) 계약 시 정해진 기준 인원을 초과하는 인원에 대해서는 1인당 1,000원씩 추가 과금된다.',
+        '(4) ' + extraInfo.guestClause,
         '(5) 하객 수는 축의봉투 접수 건수와 계좌이체를 통한 축의 건수의 합으로 산정한다.',
         '(6) ' + extraInfo.personClause
       ].concat(extraInfo.enabled ? [
